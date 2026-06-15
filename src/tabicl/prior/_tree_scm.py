@@ -308,7 +308,7 @@ class TreeSCM(nn.Module):
         outputs = [causes]
         for layer in self.layers:
             outputs.append(layer(outputs[-1]))
-        outputs = outputs[2:]  # Start from 2 because the first layer is only linear without activation
+        outputs = outputs[1:]  # Skip causes (index 0); all TreeLayer outputs are already non-linear
 
         # Handle outputs based on causality
         X, y = self.handle_outputs(causes, outputs)
